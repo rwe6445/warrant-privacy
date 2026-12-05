@@ -22,8 +22,8 @@ The app calls no large language model and sends no content to any AI service.
 ## How personal data is reported and erased
 
 - Once a week the app reports the account ids it holds to Atlassian's personal data reporting API. If Atlassian answers that an account is closed, the app erases that account id from every ledger that mentions it and deletes the index record. The decision itself (the linked evidence or the waiver) is kept without the id.
-- When a Jira work item is deleted, its ledger is deleted.
-- When the app is uninstalled, its Forge hosted storage is handled by Atlassian under the Forge platform's data retention rules.
+- When a Jira work item is deleted, its ledger is deleted. The Forge platform may keep a recoverable copy of deleted storage for its standard retention period before destroying it.
+- When the app is uninstalled from a site, Atlassian soft-deletes the app's Forge hosted storage for that site and destroys it at the end of the platform retention period (28 days after uninstallation, per Atlassian's Forge documentation). The app has no copy elsewhere.
 
 ## Who can see the data
 
